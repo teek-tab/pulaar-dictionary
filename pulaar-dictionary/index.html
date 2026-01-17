@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dictionnaire Pulaar - Electron</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-flex">
+      <div class="logo">
+        <h1>Electron</h1>
+        <small>Dictionnaire Pulaar</small>
+      </div>
+      <nav>
+        <a href="#" class="active">Dictionnaire</a>
+        <a href="conjugueur.html">Conjugueur</a>
+        <a href="#">Connexion</a>
+      </nav>
+    </div>
+    <!-- Zone utilisateur (connexion/inscription) -->
+    <div class="user-zone" id="userZone">
+      <span id="userStatus">Non connecté</span>
+      <button id="loginBtn">Connexion</button>
+      <button id="registerBtn">Inscription</button>
+      <button id="logoutBtn" style="display:none;">Déconnexion</button>
+    </div>
+
+    <!-- Modal Connexion -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">×</span>
+        <h2>Connexion</h2>
+        <form id="loginForm">
+          <input type="email" id="loginEmail" placeholder="Email" required>
+          <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+          <button type="submit">Se connecter</button>
+        </form>
+        <p><a href="#" id="forgotPassword">Mot de passe oublié ?</a></p>
+      </div>
+    </div>
+
+    <!-- Modal Inscription -->
+    <div id="registerModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">×</span>
+        <h2>Inscription</h2>
+        <form id="registerForm">
+          <input type="text" id="registerUsername" placeholder="Nom d'utilisateur" required>
+          <input type="email" id="registerEmail" placeholder="Email" required>
+          <input type="password" id="registerPassword" placeholder="Mot de passe" required>
+          <button type="submit">S'inscrire</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Formulaire Ajouter/Corriger un mot (visible seulement connecté) -->
+    <div id="contributionForm" class="contribution-section" style="display:none;">
+      <h3>Ajouter ou corriger un mot</h3>
+      <form id="wordForm">
+        <input type="text" id="motPulaar" placeholder="Mot en pulaar" required>
+        <input type="text" id="prononciation" placeholder="Prononciation (ex: //mi//)">
+        <select id="typeMot" required>
+          <option value="">Type de mot</option>
+          <option value="nom">Nom</option>
+          <option value="verbe">Verbe</option>
+          <option value="adjectif">Adjectif</option>
+          <option value="adverbe">Adverbe</option>
+          <option value="pronom">Pronom</option>
+          <!-- ajoute les autres -->
+        </select>
+        <textarea id="defPulaar" placeholder="Définition en pulaar"></textarea>
+        <textarea id="defEn" placeholder="Définition en anglais"></textarea>
+        <textarea id="exPulaar" placeholder="Exemple en pulaar"></textarea>
+        <textarea id="exEn" placeholder="Exemple en anglais"></textarea>
+        <button type="submit">Envoyer (ajouter ou corriger)</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Contenu principal style livre -->
+  <main class="dictionary-page">
+    <!-- Colonne alphabet fixe à gauche -->
+    <aside class="alphabet-column">
+      <div class="alphabet-list" id="alphabet"></div>
+    </aside>
+
+    <!-- Page de contenu -->
+    <div class="page-content">
+      <!-- Barre de recherche -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Rechercher un mot en pulaar ou en anglais..." autocomplete="off">
+        <button id="resetFilter" class="reset-btn" title="Appuyer pour retirer le filtre">*</button>
+      </div>
+
+      <div id="resultsCount" class="entry-count">0 entrée(s)</div>
+
+      <div id="resultsList" class="dictionary-entries"></div>
+
+      <!-- Pagination style livre -->
+      <div class="pagination-book">
+        <button id="prevPage">← Précédent</button>
+        <span id="pageInfo">Page 1</span>
+        <button id="nextPage">Suivant →</button>
+      </div>
+
+      <!-- État vide -->
+      <div id="emptyState" class="empty" style="display:none;">
+        <p>Aucun mot trouvé. Essayez une autre recherche.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal détail mot -->
+  <div id="wordModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">×</span>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-line">
+        <span id="modalPrononciation"></span>
+        <span id="modalNature"></span>
+      </div>
+      <div id="modalDefPulaar" class="definition"></div>
+      <div class="example-toggle">
+        <span class="toggle-link" id="toggleExPulaar">🔻</span>
+        <div id="modalExPulaar" class="example hidden"></div>
+      </div>
+      <div id="modalDefEn" class="definition"></div>
+      <div class="example-toggle">
+        <span class="toggle-link" id="toggleExEn">🔻</span>
+        <div id="modalExEn" class="example hidden"></div>
+      </div>
+      <div id="modalRelations">
+        <h3>Mots liés</h3>
+        <ul id="synonymesList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/search.js"></script>
+</body>
+</html>
